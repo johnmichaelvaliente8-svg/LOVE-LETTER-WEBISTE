@@ -7,17 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 
   <style>
     :root {
       --bg-gradient: radial-gradient(circle at top left, #2e1049 0%, #190829 55%, #0d0317 100%);
       --accent: #a855f7;
       --accent-soft: #d8b4fe;
-      --accent-deep: #6b21a8;
       --gold: #e9c46a;
-      --glass-bg: rgba(168, 85, 247, 0.08);
       --glass-border: rgba(216, 180, 254, 0.22);
       --text-light: #faf5ff;
       --text-muted: #d8b4fe;
@@ -36,55 +32,611 @@
       align-items: center;
     }
 
-    /* Ambient Purple Glow Orbs */
-    body::before, body::after {
-      content: "";
-      position: fixed;
-      width: 420px;
-      height: 420px;
-      border-radius: 50%;
-      filter: blur(110px);
-      pointer-events: none;
-      z-index: 0;
-    }
-    body::before {
-      top: -120px;
-      right: -80px;
-      background: rgba(168, 85, 247, 0.28);
-    }
-    body::after {
-      bottom: -140px;
-      left: -80px;
-      background: rgba(126, 34, 206, 0.32);
-    }
-
-    /* Floating Purple Particles */
-    .particles {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    .particle {
-      position: absolute;
-      bottom: -30px;
-      opacity: 0.45;
-      animation: floatUp linear infinite;
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.55; }
-      85% { opacity: 0.4; }
-      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
-    }
-
     header {
       width: 100%;
       max-width: 1220px;
-      padding: 24px 32px;
+      padding: 22px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-light);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c084fc, #6b21a8);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .brand h1 { font-family: 'Playfair Display', serif; font-size: 1.5rem; }
+    .brand span { color: #c084fc; font-style: italic; }
+
+    .btn-ghost {
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid var(--glass-border);
+      color: var(--text-light);
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .btn-ghost:hover { background: rgba(168, 85, 247, 0.3); border-color: #c084fc; }
+
+    main {
+      width: 100%;
+      max-width: 1220px;
+      padding: 8px 28px 60px;
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 32px;
+      width: 100%;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: linear-gradient(160deg, rgba(46, 16, 73, 0.85), rgba(22, 7, 38, 0.92));
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 22px 55px rgba(8, 2, 16, 0.65);
+    }
+
+    .panel h2 { font-family: 'Playfair Display', serif; font-size: 1.35rem; margin-bottom: 6px; }
+    .panel p.subtitle { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 20px; }
+
+    .form-group { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      background: rgba(15, 4, 28, 0.65);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--text-light);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: #c084fc;
+    }
+
+    textarea { min-height: 130px; resize: vertical; line-height: 1.6; }
+
+    .swatch-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+    .theme-btn {
+      border: 2px solid transparent;
+      border-radius: 11px;
+      padding: 10px 8px;
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .theme-btn.active { border-color: var(--gold); box-shadow: 0 0 12px rgba(233, 196, 106, 0.45); }
+
+    .font-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    .font-btn {
+      background: rgba(15, 4, 28, 0.55);
+      border: 1px solid var(--glass-border);
+      color: var(--text-light);
+      padding: 9px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .font-btn.active { border-color: #c084fc; background: rgba(168, 85, 247, 0.3); }
+
+    .seal-row { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+
+    .seal-color {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .seal-color.active { border-color: #fff; transform: scale(1.12); }
+
+    .seal-icon-btn {
+      background: rgba(15, 4, 28, 0.55);
+      border: 1px solid var(--glass-border);
+      color: var(--text-light);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .seal-icon-btn.active { border-color: var(--gold); background: rgba(168, 85, 247, 0.32); }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #a855f7, #6b21a8);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .inspire-link { float: right; font-size: 0.74rem; color: #c084fc; cursor: pointer; text-transform: none; }
+
+    .preview-stage { display: flex; flex-direction: column; align-items: center; width: 100%; }
+    .stage-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 14px; }
+
+    .letter-paper {
+      width: 100%;
+      max-width: 620px;
+      min-height: 520px;
+      padding: 52px 46px;
+      border-radius: 10px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(7, 1, 15, 0.7);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .theme-lavender { background: linear-gradient(135deg, #faf5ff 0%, #ede9fe 55%, #ddd6fe 100%); color: #3b0764; }
+    .theme-velvet { background: linear-gradient(135deg, #2e1065 0%, #4c1d95 55%, #1e1b4b 100%); color: #f5d0fe; }
+    .theme-amethyst { background: linear-gradient(135deg, #f5d0fe 0%, #e9d5ff 50%, #d8b4fe 100%); color: #4a044e; }
+    .theme-twilight { background: linear-gradient(135deg, #190a2e 0%, #3b0764 65%, #581c87 100%); color: #fef3c7; }
+
+    .font-serif { font-family: 'Cormorant Garamond', serif; font-size: 1.32rem; }
+    .font-script { font-family: 'Great Vibes', cursive; font-size: 1.68rem; }
+    .font-editorial { font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+
+    .letter-date { text-align: right; font-size: 0.82rem; opacity: 0.75; font-family: 'Montserrat', sans-serif; margin-bottom: 20px; }
+    .letter-salutation { font-weight: 700; margin-bottom: 14px; font-size: 1.18em; }
+    .letter-body { white-space: pre-wrap; line-height: 1.75; flex: 1; word-break: break-word; }
+
+    .letter-footer {
+      margin-top: 32px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(168, 85, 247, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .wax-seal {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #6b21a8;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      border: 3px dashed rgba(255, 255, 255, 0.3);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 3, 20, 0.85);
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal-card {
+      background: #220b38;
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .share-box { display: flex; gap: 8px; margin: 10px 0 16px; }
+    .share-box input { flex: 1; font-size: 0.78rem; color: var(--gold); }
+    .btn-copy { background: #9333ea; border: none; color: #fff; padding: 0 14px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+
+    #recipientView { display: none; flex-direction: column; align-items: center; justify-content: center; min-height: 70vh; width: 100%; }
+
+    .envelope-wrapper { cursor: pointer; text-align: center; }
+    .envelope {
+      width: 340px;
+      height: 220px;
+      background: linear-gradient(145deg, #e9d5ff, #c084fc);
+      border-radius: 10px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 170px solid transparent;
+      border-right: 170px solid transparent;
+      border-top: 125px solid #a855f7;
+    }
+
+    .envelope-seal { position: relative; z-index: 5; margin-top: 26px; }
+    .envelope-recipient { margin-top: 14px; color: #2e1065; font-family: 'Playfair Display', serif; font-weight: 700; z-index: 5; }
+    .tap-hint { margin-top: 16px; color: var(--text-muted); font-size: 0.85rem; }
+
+    .opened-letter-container { display: none; flex-direction: column; align-items: center; width: 100%; }
+    .recipient-actions { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand" onclick="resetToStudio(event)">
+      <div class="brand-icon">💜</div>
+      <h1>Amour<span>Link</span></h1>
+    </a>
+    <button type="button" class="btn-ghost" onclick="resetToStudio(event)">+ Write New Letter</button>
+  </header>
+
+  <main>
+    <div class="studio-grid" id="studioView">
+      <section class="panel">
+        <h2>Design Your Purple Letter</h2>
+        <p class="subtitle">Edit your message and purple styling here, then generate your link or embed code.</p>
+
+        <div class="form-group">
+          <label>To (Recipient)</label>
+          <input type="text" id="inputTo" value="My Dearest," oninput="updatePreview()">
+        </div>
+
+        <div class="form-group">
+          <label>Your Message <span class="inspire-link" onclick="fillInspiration()">✨ Inspire Me</span></label>
+          <textarea id="inputBody" oninput="updatePreview()">Every day with you feels a little brighter and a little calmer. Thank you for being my favorite person and my safe place.</textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Sign-Off & Your Name</label>
+          <input type="text" id="inputFrom" value="Forever yours," oninput="updatePreview()">
+        </div>
+
+        <div class="form-group">
+          <label>1. Purple Stationery Theme</label>
+          <div class="swatch-row">
+            <button type="button" class="theme-btn active" style="background:linear-gradient(135deg,#faf5ff,#ddd6fe); color:#3b0764;" onclick="setTheme('theme-lavender', this)">Lavender Mist</button>
+            <button type="button" class="theme-btn" style="background:linear-gradient(135deg,#2e1065,#4c1d95); color:#f5d0fe;" onclick="setTheme('theme-velvet', this)">Royal Velvet</button>
+            <button type="button" class="theme-btn" style="background:linear-gradient(135deg,#f5d0fe,#d8b4fe); color:#4a044e;" onclick="setTheme('theme-amethyst', this)">Amethyst Silk</button>
+            <button type="button" class="theme-btn" style="background:linear-gradient(135deg,#190a2e,#581c87); color:#fef3c7;" onclick="setTheme('theme-twilight', this)">Twilight Plum</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>2. Typography Style</label>
+          <div class="font-row">
+            <button type="button" class="font-btn active" style="font-family:'Cormorant Garamond',serif;" onclick="setFont('font-serif', this)">Classic Serif</button>
+            <button type="button" class="font-btn" style="font-family:'Great Vibes',cursive; font-size:1.1rem;" onclick="setFont('font-script', this)">Calligraphy</button>
+            <button type="button" class="font-btn" style="font-family:'Playfair Display',serif;" onclick="setFont('font-editorial', this)">Editorial</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>3. Wax Seal Color & Emblem</label>
+          <div class="seal-row">
+            <div class="seal-color active" style="background:#6b21a8;" onclick="setSealColor('#6b21a8', this)"></div>
+            <div class="seal-color" style="background:#9333ea;" onclick="setSealColor('#9333ea', this)"></div>
+            <div class="seal-color" style="background:#4c1d95;" onclick="setSealColor('#4c1d95', this)"></div>
+            <div class="seal-color" style="background:#a21caf;" onclick="setSealColor('#a21caf', this)"></div>
+            <button type="button" class="seal-icon-btn active" onclick="setSealIcon('💜', this)">💜</button>
+            <button type="button" class="seal-icon-btn" onclick="setSealIcon('🪻', this)">🪻</button>
+            <button type="button" class="seal-icon-btn" onclick="setSealIcon('🦋', this)">🦋</button>
+            <button type="button" class="seal-icon-btn" onclick="setSealIcon('👑', this)">👑</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="generateShareLink()">Seal & Create Shareable Link 💜</button>
+      </section>
+
+      <section class="preview-stage">
+        <div class="stage-label">Live Stationery Preview</div>
+        <article class="letter-paper theme-lavender font-serif" id="previewPaper">
+          <div>
+            <div class="letter-date" id="previewDate"></div>
+            <div class="letter-salutation" id="previewTo"></div>
+            <div class="letter-body" id="previewBody"></div>
+          </div>
+          <div class="letter-footer">
+            <div class="letter-signoff" id="previewFrom"></div>
+            <div class="wax-seal" id="previewSeal">💜</div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <div id="recipientView">
+      <div class="envelope-wrapper" id="envelopeBox" onclick="openEnvelope()">
+        <div class="envelope">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal envelope-seal" id="envSeal">💜</div>
+          <div class="envelope-recipient" id="envTo">For You</div>
+        </div>
+        <p class="tap-hint">Tap the purple wax seal to open</p>
+      </div>
+
+      <div class="opened-letter-container" id="openedContainer">
+        <article class="letter-paper theme-lavender font-serif" id="readerPaper">
+          <div>
+            <div class="letter-date" id="readerDate"></div>
+            <div class="letter-salutation" id="readerTo"></div>
+            <div class="letter-body" id="readerBody"></div>
+          </div>
+          <div class="letter-footer">
+            <div class="letter-signoff" id="readerFrom"></div>
+            <div class="wax-seal" id="readerSeal">💜</div>
+          </div>
+        </article>
+
+        <div class="recipient-actions">
+          <button type="button" class="btn-primary" style="width:auto; padding:12px 22px;" onclick="replyToLetter()">✍️ Redesign & Reply</button>
+          <button type="button" class="btn-ghost" onclick="resetToStudio(event)">Create Your Own</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="shareModal" onclick="closeModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h2 style="font-family:'Playfair Display',serif; margin-bottom:8px;">Your Purple Letter is Sealed 💜</h2>
+      <p style="font-size:0.84rem; color:var(--text-muted);">Copy the share link or embed code below.</p>
+
+      <label style="text-align:left; margin-top:14px;">Direct Share Link</label>
+      <div class="share-box">
+        <input type="text" id="generatedUrl" readonly>
+        <button type="button" class="btn-copy" onclick="copyField('generatedUrl', this)">Copy</button>
+      </div>
+
+      <label style="text-align:left;">Embed Code (&lt;iframe&gt;)</label>
+      <div class="share-box">
+        <input type="text" id="generatedEmbed" readonly>
+        <button type="button" class="btn-copy" onclick="copyField('generatedEmbed', this)">Copy</button>
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:center; margin-top:12px;">
+        <button type="button" class="btn-ghost" onclick="previewAsRecipient()">👁️ Preview Envelope</button>
+        <button type="button" class="btn-ghost" onclick="document.getElementById('shareModal').classList.remove('open')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let state = {
+      to: "My Dearest,",
+      body: "",
+      from: "Forever yours,",
+      theme: "theme-lavender",
+      font: "font-serif",
+      sealColor: "#6b21a8",
+      sealIcon: "💜",
+      date: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+    };
+
+    const inspirations = [
+      { to: "My Dearest Love,", body: "In a noisy world, being with you feels like quiet twilight. Thank you for every laugh, every story, and every moment we share.", from: "Always yours," },
+      { to: "My Favorite Person,", body: "Even on ordinary days, you make life feel special. I'm grateful for you today and every day ahead.", from: "With all my love," }
+    ];
+    let inspireIdx = 0;
+
+    function updatePreview() {
+      state.to = document.getElementById('inputTo').value;
+      state.body = document.getElementById('inputBody').value;
+      state.from = document.getElementById('inputFrom').value;
+
+      const paper = document.getElementById('previewPaper');
+      paper.className = `letter-paper ${state.theme} ${state.font}`;
+
+      document.getElementById('previewDate').textContent = state.date;
+      document.getElementById('previewTo').textContent = state.to || "My Dearest,";
+      document.getElementById('previewBody').textContent = state.body;
+      document.getElementById('previewFrom').textContent = state.from;
+
+      const seal = document.getElementById('previewSeal');
+      seal.style.background = state.sealColor;
+      seal.textContent = state.sealIcon;
+    }
+
+    function setTheme(theme, btn) {
+      state.theme = theme;
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updatePreview();
+    }
+
+    function setFont(font, btn) {
+      state.font = font;
+      document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updatePreview();
+    }
+
+    function setSealColor(color, el) {
+      state.sealColor = color;
+      document.querySelectorAll('.seal-color').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      updatePreview();
+    }
+
+    function setSealIcon(icon, btn) {
+      state.sealIcon = icon;
+      document.querySelectorAll('.seal-icon-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updatePreview();
+    }
+
+    function fillInspiration() {
+      const item = inspirations[inspireIdx % inspirations.length];
+      inspireIdx++;
+      document.getElementById('inputTo').value = item.to;
+      document.getElementById('inputBody').value = item.body;
+      document.getElementById('inputFrom').value = item.from;
+      updatePreview();
+    }
+
+    function encodeState(obj) {
+      return encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(obj)))));
+    }
+
+    function decodeState(str) {
+      return JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(str)))));
+    }
+
+    function generateShareLink() {
+      updatePreview();
+      const encoded = encodeState(state);
+      const baseUrl = window.location.href.split('#')[0];
+      const url = `${baseUrl}#letter=${encoded}`;
+      try { window.history.replaceState(null, '', `#letter=${encoded}`); } catch (_) {}
+
+      document.getElementById('generatedUrl').value = url;
+      document.getElementById('generatedEmbed').value =
+        `<iframe src="${url}" width="100%" height="680" style="border:none;border-radius:16px;" loading="lazy"></iframe>`;
+      document.getElementById('shareModal').classList.add('open');
+    }
+
+    function copyField(id, btn) {
+      const input = document.getElementById(id);
+      input.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(input.value).catch(() => document.execCommand('copy'));
+      } else {
+        document.execCommand('copy');
+      }
+      const prev = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => btn.textContent = prev, 1800);
+    }
+
+    function closeModal(e) {
+      if (e.target.id === 'shareModal') document.getElementById('shareModal').classList.remove('open');
+    }
+
+    function loadRecipientView(data) {
+      document.getElementById('studioView').style.display = 'none';
+      document.getElementById('recipientView').style.display = 'flex';
+      document.getElementById('envelopeBox').style.display = 'block';
+      document.getElementById('openedContainer').style.display = 'none';
+
+      document.getElementById('envSeal').style.background = data.sealColor || '#6b21a8';
+      document.getElementById('envSeal').textContent = data.sealIcon || '💜';
+      document.getElementById('envTo').textContent = data.to || 'For You';
+
+      const paper = document.getElementById('readerPaper');
+      paper.className = `letter-paper ${data.theme || 'theme-lavender'} ${data.font || 'font-serif'}`;
+      document.getElementById('readerDate').textContent = data.date || '';
+      document.getElementById('readerTo').textContent = data.to || '';
+      document.getElementById('readerBody').textContent = data.body || '';
+      document.getElementById('readerFrom').textContent = data.from || '';
+      document.getElementById('readerSeal').style.background = data.sealColor || '#6b21a8';
+      document.getElementById('readerSeal').textContent = data.sealIcon || '💜';
+    }
+
+    function openEnvelope() {
+      document.getElementById('envelopeBox').style.display = 'none';
+      document.getElementById('openedContainer').style.display = 'flex';
+    }
+
+    function previewAsRecipient() {
+      document.getElementById('shareModal').classList.remove('open');
+      loadRecipientView(state);
+    }
+
+    function replyToLetter() {
+      try { window.history.replaceState(null, '', window.location.pathname); } catch (_) {}
+      document.getElementById('recipientView').style.display = 'none';
+      document.getElementById('studioView').style.display = 'grid';
+      document.getElementById('inputTo').value = "My Love,";
+      document.getElementById('inputBody').value = "Here is my reply to you...\n\n";
+      document.getElementById('inputFrom').value = "Always yours,";
+      updatePreview();
+    }
+
+    function resetToStudio(e) {
+      if (e) e.preventDefault();
+      try { window.history.replaceState(null, '', window.location.pathname); } catch (_) {}
+      document.getElementById('recipientView').style.display = 'none';
+      document.getElementById('studioView').style.display = 'grid';
+      updatePreview();
+    }
+
+    function checkHash() {
+      const hash = window.location.hash;
+      if (hash && hash.startsWith('#letter=')) {
+        try {
+          const parsed = decodeState(hash.replace('#letter=', ''));
+          if (parsed) {
+            state = { ...state, ...parsed };
+            loadRecipientView(state);
+            return;
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      updatePreview();
+    }
+
+    window.addEventListener('hashchange', checkHash);
+    checkHash();
+  </script>
+</body>
+</html>
